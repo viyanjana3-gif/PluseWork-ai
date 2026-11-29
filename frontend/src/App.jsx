@@ -11,6 +11,8 @@ import About from './components/About';
 import Students from './components/Students';
 import Settings from './components/Settings';
 import {Routes, Route, Navigate} from 'react-router-dom';
+import Crash from './pages/Crash';
+import ErrorBoundary from './components/ErrorBoundary';
 
 const App = () => {
   return (
@@ -21,15 +23,18 @@ const App = () => {
           <Slidebar />
 
           <main className="main-content">
+            <ErrorBoundary>
             <Routes>
               <Route path="/" element={<Dashboard />} />
               <Route path="/About" element={<About />} />
               <Route path="/Students" element={<Students />} />
               <Route path="/Settings" element={<Settings />} />
-              <Route path="/login" element={<Login />} />
+              <Route path="/Login" element={<Login />} />
+              <Route path="/Crash" element={<Crash />} />
               
 
             </Routes>
+            </ErrorBoundary>
 
             {/* <div className="extra-components">
               <Counter />

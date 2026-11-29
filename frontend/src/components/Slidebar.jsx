@@ -27,6 +27,9 @@ const Slidebar = () => {
           Settings
         </Link>
         
+        <Link to="/Crash" className="p-2 rounded-md hover:bg-blue-500 hover:text-white cursor-pointer flex flex-col">
+          Crash
+        </Link>
 
 
 
