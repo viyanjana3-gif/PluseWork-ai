@@ -33,7 +33,7 @@ const StudentForm = ({addOn}) => {
             <p>{errors.course?.message}</p>
             <button type='submit'>add Student</button>
         </form>
-    </div>
+    </div> 
   )
 }
 
