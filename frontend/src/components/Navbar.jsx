@@ -14,7 +14,10 @@ function Navbar() {
         <Link to="/login" className="p-2 rounded-md hover:bg-blue-500">
           Login
         </Link>
-
+        <Link to="/register" className="p-2 rounded-md hover:bg-blue-500">
+          Register
+        </Link>
+        
 
       </div>
     </nav>

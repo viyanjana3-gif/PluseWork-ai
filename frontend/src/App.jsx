@@ -13,6 +13,7 @@ import Settings from './components/Settings';
 import {Routes, Route, Navigate} from 'react-router-dom';
 import Crash from './pages/Crash';
 import ErrorBoundary from './components/ErrorBoundary';
+import Register from './pages/Register';
 
 const App = () => {
   return (
@@ -31,7 +32,7 @@ const App = () => {
               <Route path="/Settings" element={<Settings />} />
               <Route path="/Login" element={<Login />} />
               <Route path="/Crash" element={<Crash />} />
-              
+              <Route path="/register" element={<Register />} />
 
             </Routes>
             </ErrorBoundary>
