@@ -1,6 +1,7 @@
-import Student from "../model/Student.js";
+import Student from "../model/student.js";
 import {uploadToCloudinary} from "../utils/uploadToCloudinary.js";
 import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
 
 //get all students
 export const getStudents=async(req,res)=>{
@@ -40,6 +41,7 @@ export const addStudent=async(req,res)=>{
             email :req.body.email,
             department:req.body.department,
             age :req.body.age,
+            password:await bcrypt.hash(req.body.password,10),
             imageUrl: imageUrl,
             imagePublicId: imagePublicId
         });
@@ -120,3 +122,76 @@ export const registerStudent=async(req,res)=>{
     }
 }
 
+//student login
+export const loginStudent = async (req, res) => {
+    try {
+        const student = await Student.findOne({
+            email: req.body.email
+        }).select("+password");
+
+        if (!student) {
+            return res.status(404).json({
+                success: false,
+                message: "Student not found"
+            });
+        }
+        // check password
+        const isMatch = await bcrypt.compare(
+            req.body.password,
+            student.password
+        );
+
+        if (!isMatch) {
+            return res.status(401).json({
+                success: false,
+                message: "Invalid password"
+            });
+        }
+        //create jwt
+        const token = jwt.sign(
+            {id:student._id,
+            name:student.name,
+            role:student.role},
+            process.env.JWT_SECRET,
+            {expiresIn: "1d"}
+        );
+        // store token in HttpOnly cookie
+        res.cookie("token",token, {
+            httpOnly:true,
+            secure:process.env.NODE_ENV == "production",
+            sameSite:"lax",
+            maxAge: 24 * 60 * 60 * 1000
+
+        })
+
+        return res.status(200).json({
+            success: true,
+            message: "Login Successful"
+        });
+
+    } catch (error) {
+        console.log("Login error:", error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: "Internal Server Error"
+        });
+    }
+};
+//Get Student Profile
+export const getProfile = async (req,res) => {
+    try{
+        const student =await Student.findById(
+            req.user.id
+        ).select("-password");
+
+        res.json({
+            success: true,
+            student
+        });
+    }catch(error){
+        res.status(500).json({
+            message: error.message
+        });
+    }
+};

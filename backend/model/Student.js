@@ -15,12 +15,14 @@ const studentSchema = new mongoose.Schema({
     },
     department:{
         type:String,
-        required:true
+        required:true,
+        trim:true
     },
     age:{
         type:Number,
         min:18,
-        max:50,required:true
+        max:50,
+        required:true
     },
     password:{
         type:String,
@@ -37,7 +39,7 @@ const studentSchema = new mongoose.Schema({
     },
     imagePublicId:{
         type:String,
-        default:""
+        default:" "
     }
 })
 const Student=mongoose.model("Student",studentSchema);
