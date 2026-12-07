@@ -2,11 +2,14 @@ import Student from "../model/student.js";
 import {uploadToCloudinary} from "../utils/uploadToCloudinary.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
+import logger from "../utils/logger.js";
 
 //get all students
 export const getStudents=async(req,res)=>{
     try{
     const students=await Student.find();
+    //Audit log
+    logger.info("All students fetched");
     res.status(200).json(students);
     }catch(err){
     res.status(500).json({message:err.message})
@@ -45,6 +48,10 @@ export const addStudent=async(req,res)=>{
             imageUrl: imageUrl,
             imagePublicId: imagePublicId
         });
+        //audit log
+        logger.info("Student added",{
+            studentId: student_id
+        });
         if(!student){
             return res.status(400).json({message:"Failed to create student"});
         }else{
@@ -53,6 +60,10 @@ export const addStudent=async(req,res)=>{
             )
         }
 }catch(err){
+    logger.error("Error adding student",{
+        error:err.message,
+        email:req.body.email
+    })
     res.status(500).json({message:err.message}); 
 }
 }
@@ -82,6 +93,9 @@ export const updateStudent=async(req,res)=>{
     if(!student){
         return res.status(404).json({"message":"Student not found"});                              
     } 
+     logger.info("Student updated",{
+            studentId: student_id
+        });
         res.status(201).json(student);
 }catch(err){
     res.status(400).json({message:err.message});
@@ -95,7 +109,11 @@ export const deleteStudent=async(req,res)=>{
     const student=await Student.findByIdAndDelete(req.params.id);       
     if(!student){
          return res.status(404).json({"message":"Student not found"});
-    }                 
+    }
+    logger.info("Student delete",{
+            studentId: student._id
+        });
+
            res.status(200).json({"message":"Student deleted successfully"});
 }catch(err){
     res.status(500).json({message:err.message});
@@ -115,6 +133,9 @@ export const registerStudent=async(req,res)=>{
             age:req.body.age,
             password:hashedPassword,
             role:"student"
+        });
+        logger.info("Student register",{
+            studentId: student._id
         });
         res.status(201).json({message:"Student registered successfully", student});
     }catch(err){
@@ -147,6 +168,9 @@ export const loginStudent = async (req, res) => {
                 message: "Invalid password"
             });
         }
+        logger.info("Student login",{
+            studentId: student._id
+        });
         //create jwt
         const token = jwt.sign(
             {id:student._id,

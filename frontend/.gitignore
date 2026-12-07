@@ -36,3 +36,4 @@ build/
 # Operating system files
 .DS_Store
 Thumbs.db
+backend/logs/
