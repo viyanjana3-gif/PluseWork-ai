@@ -22,6 +22,11 @@ app.use(helmet());
 
 app.use("/api/students", studentRouter);
 
+app.get("/api/student", (req, res) => {
+    res.status(200).json({
+        message: "student api"
+    });
+});
 app.use(errorHandler);
 
 export default app;

@@ -50,7 +50,7 @@ export const addStudent=async(req,res)=>{
         });
         //audit log
         logger.info("Student added",{
-            studentId: student_id
+            studentId: student._id
         });
         if(!student){
             return res.status(400).json({message:"Failed to create student"});
@@ -94,7 +94,7 @@ export const updateStudent=async(req,res)=>{
         return res.status(404).json({"message":"Student not found"});                              
     } 
      logger.info("Student updated",{
-            studentId: student_id
+            studentId: student._id
         });
         res.status(201).json(student);
 }catch(err){

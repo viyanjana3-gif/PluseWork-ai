@@ -1,7 +1,7 @@
 
-
+import dns from "node:dns";
 import mongoose from "mongoose";
-
+dns.setServers(["8.8.8.8","8.8.4.4"]);
 async function connectDB(){
     try{
         await mongoose.connect(process.env.MONGO_URI);
@@ -9,7 +9,7 @@ async function connectDB(){
     }catch(error){
         console.log("Database Connection Failed");
         console.log(error.message);
-        process.exit(1);
+        throw error;
     }
-}
+};
 export default connectDB;
