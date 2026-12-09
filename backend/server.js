@@ -25,10 +25,7 @@ const server = createServer(app);
 // Attach Socket.IO to HTTP server
 const io = new Server(server, {
     cors: {
-        origin: [
-            "http://localhost:5173",
-            "http://localhost:5147"
-        ],
+        origin: process.env.CLIENT_URL,
         credentials: true
     }
 });
@@ -49,7 +46,7 @@ io.on("connection", (socket) => {
 async function startServer() {
     await connectDB();
 
-    server.listen(PORT, () => {
+    server.listen(PORT,"0.0.0.0", () => {
         console.log(`Server running on port ${PORT}`);
     });
 }

@@ -4,3 +4,6 @@ frontend/dist/
 .env
 .env.local
 /backend/logs/
+coverage/
+uploads/
+.vercel/
