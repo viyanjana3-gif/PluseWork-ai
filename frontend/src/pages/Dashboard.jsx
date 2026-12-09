@@ -3,7 +3,7 @@ import StudentCard from "../components/StudentCard";
 import StudentDetails from "@/components/StudentDetails";
 import StudentForm from "@/components/StudentForm";
 import { useState,useEffect } from "react";
-import socket from "../services/Socket";
+import socket from "../services/socket.js";
 
 function Dashboard(){
   //   const [Students,setStudents]=useState([]);
