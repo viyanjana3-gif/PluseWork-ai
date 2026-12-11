@@ -37,8 +37,9 @@ jobs:
 
   # 2. Backend tests
   backend-test:
-  name: Backend Tests
-  runs-on: ubuntu-latest
+
+    name: Backend Tests
+    runs-on: ubuntu-latest
 
   needs: frontend-build
 
