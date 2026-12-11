@@ -35,9 +35,8 @@ jobs:
           VITE_API_URL: https://pluseworks-backend.onrender.com
           VITE_SOCKET_URL: https://pluseworks-backend.onrender.com
 
-
-# 2. Backend tests
-backend-test:
+  # 2. Backend tests
+  backend-test:
   name: Backend Tests
   runs-on: ubuntu-latest
 
