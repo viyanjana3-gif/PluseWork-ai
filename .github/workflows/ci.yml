@@ -27,7 +27,7 @@ jobs:
           chace: npm
           chace-dependency-path: frontend/package-lock.json
       - name: Install frontend packages
-        runs: npm ci
+        run: npm ci
       
       - name: Build frontend
         run: npm run build
