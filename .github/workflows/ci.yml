@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: 29.10.1
           chace: npm
-          chace-dependency-path:client/package-lock.json
+          chace-dependency-path: frontend/package-lock.json
       - name: Install frontend packages
         runs: npm ci
       
