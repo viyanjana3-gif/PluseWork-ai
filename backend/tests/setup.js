@@ -2,10 +2,16 @@ import mongoose from "mongoose";
 
 //connect to test database
 export const connectTestDB = async () =>{
-    await mongoose.connect(
-        "mongodb://localhost:27017/sms"
+    const mongoURI = process.env.MONGO_URI;
+    if(!mongoURI){
+        throw new Error("MONGO_URI is missing");
+    }
+    await mongoose.connect(mongoURI,{
+        serverSelectionTimeoutMS: 10000
+
+    }
     );
-    console.log("Test database conntenced");
+    console.log("Test database collection");
 };
 
 //clear test data
