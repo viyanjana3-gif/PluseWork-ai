@@ -182,8 +182,8 @@ export const loginStudent = async (req, res) => {
         // store token in HttpOnly cookie
         res.cookie("token",token, {
             httpOnly:true,
-            secure:true,
-            sameSite:"none",
+            secure:process.env.NODE_ENV !== "test",
+            sameSite:process.env.NODE_ENV === "test" ? "lax" : "none",
             maxAge: 24 * 60 * 60 * 1000
 
         })
