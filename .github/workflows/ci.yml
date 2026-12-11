@@ -1,0 +1,36 @@
+name: Viyanj CI
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  # 1.Frontend Build
+  frontend-build:
+    name: Frontend Build
+    runs-on: ubuntu-latest
+
+    defaults:
+      runs:
+        working-directory: frontend
+    steps:
+      - name: Get project code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 29.10.1
+          chace: npm
+          chace-dependency-path:client/package-lock.json
+      - name: Install frontend packages
+        runs: npm ci
+      
+      - name: Build frontend
+        run: npm run build
+        env:
+          VITE_API_URL: https://pluseworks-backend.onrender.com
+          VITE_SOCKET_URL: https://pluseworks-backend.onrender.com
